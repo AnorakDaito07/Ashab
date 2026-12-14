@@ -1,0 +1,9 @@
+# robots.txt for Tito's Tree Trimming Services LLC
+# Allow everything except internal build tooling.
+User-agent: *
+Allow: /
+Disallow: /assets/js/
+
+# No crawl-delay is set: this site is small and static.
+
+Sitemap: https://www.titostreettimmingservices.com/sitemap.xml
