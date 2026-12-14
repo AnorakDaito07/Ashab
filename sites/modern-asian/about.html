@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — VAULT</title>
+<meta name="description" content="The story of VAULT — a modern Asian restaurant and gastro lounge in Banani, Dhaka, founded by five partners with Chef Nan Thaisuchat.">
+<style>/* ============================================================
+   VAULT — Modern Asian, Banani, Dhaka
+   Design tokens
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root{
+  /* palette — obsidian vault, brushed brass */
+  --void:        #071b18;
+  --charcoal:    #0e2620;
+  --charcoal-2:  #123128;
+  --hairline:    rgba(201,162,75,0.18);
+  --hairline-strong: rgba(201,162,75,0.35);
+  --brass:       #c9a24b;
+  --brass-bright:#e6c876;
+  --brass-dim:   #7c6531;
+  --ember:       #a4432c;
+  --terracotta:  #b5522a;
+  --bone:        #ece6d9;
+  --smoke:       #a4a99f;
+  --smoke-dim:   #5c6660;
+
+  --display: 'Fraunces', serif;
+  --mono: 'IBM Plex Mono', monospace;
+  --body: 'Inter', sans-serif;
+
+  --ease: cubic-bezier(.22,1,.36,1);
+}
+
+*{ box-sizing:border-box; margin:0; padding:0; }
+html{ scroll-behavior:auto; background:var(--void); }
+body{
+  background:var(--void);
+  color:var(--bone);
+  font-family:var(--body);
+  font-weight:400;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{ max-width:100%; display:block; }
+a{ color:inherit; text-decoration:none; }
+ul{ list-style:none; }
+button{ font-family:inherit; background:none; border:none; color:inherit; cursor:pointer; }
+
+/* film grain, sits over everything */
+.grain{
+  position:fixed; inset:0; z-index:200; pointer-events:none;
+  opacity:.05; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.vignette{
+  position:fixed; inset:0; z-index:1; pointer-events:none;
+  background:radial-gradient(ellipse at 50% 35%, transparent 35%, rgba(0,0,0,.55) 100%);
+}
+
+/* ---------------------------------------------------------
+   NAV
+--------------------------------------------------------- */
+.nav{
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:1.6rem clamp(1.5rem,4vw,3.5rem);
+  background:linear-gradient(to bottom, rgba(8,7,10,.85), transparent);
+}
+.nav .brand{
+  display:flex; align-items:center; gap:.7rem;
+  font-family:var(--display); font-size:1.15rem; letter-spacing:.28em;
+  color:var(--bone); font-weight:500;
+}
+.nav .brand span{ color:var(--brass); }
+.brand-logo{
+  width:34px; height:34px; border-radius:50%; object-fit:cover;
+  border:1px solid var(--hairline-strong);
+}
+.wordmark-logo{
+  width:52px; height:52px; border-radius:50%; object-fit:cover; margin-bottom:1rem;
+  border:1px solid var(--hairline-strong);
+}
+.nav-links{ display:flex; gap:clamp(1.2rem,3vw,2.6rem); align-items:center; }
+.nav-links a{
+  font-family:var(--mono); font-size:.68rem; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--smoke);
+  position:relative; padding-bottom:4px; transition:color .35s var(--ease);
+}
+.nav-links a::after{
+  content:''; position:absolute; left:0; bottom:0; height:1px; width:0;
+  background:var(--brass); transition:width .35s var(--ease);
+}
+.nav-links a:hover, .nav-links a.active{ color:var(--brass-bright); }
+.nav-links a:hover::after, .nav-links a.active::after{ width:100%; }
+.nav-links a.reserve{
+  border:1px solid var(--hairline-strong); padding:.55rem 1rem; color:var(--brass);
+}
+.nav-links a.reserve::after{ display:none; }
+.nav-links a.reserve:hover{ background:var(--brass); color:var(--void); }
+
+.nav-burger{ display:none; }
+
+@media (max-width:760px){
+  .nav-links{
+    position:fixed; inset:0; background:var(--void); flex-direction:column;
+    justify-content:center; gap:2.2rem; transform:translateY(-100%);
+    transition:transform .5s var(--ease);
+  }
+  .nav-links.open{ transform:translateY(0); }
+  .nav-links a{ font-size:.95rem; }
+  .nav-burger{
+    display:block; z-index:110; width:26px; height:18px; position:relative;
+  }
+  .nav-burger span{
+    position:absolute; left:0; right:0; height:1px; background:var(--brass);
+    transition:all .35s var(--ease);
+  }
+  .nav-burger span:nth-child(1){ top:0; }
+  .nav-burger span:nth-child(2){ top:50%; }
+  .nav-burger span:nth-child(3){ bottom:0; }
+  .nav-burger.open span:nth-child(1){ transform:translateY(8.5px) rotate(45deg); }
+  .nav-burger.open span:nth-child(2){ opacity:0; }
+  .nav-burger.open span:nth-child(3){ transform:translateY(-8.5px) rotate(-45deg); }
+}
+
+/* ---------------------------------------------------------
+   DIAL — the signature element, reused as scroll index
+--------------------------------------------------------- */
+.dial-index{
+  position:fixed; right:clamp(1rem,3vw,3rem); top:50%; transform:translateY(-50%);
+  z-index:90; display:flex; flex-direction:column; align-items:center; gap:1.1rem;
+}
+.dial-index .ring{ width:56px; height:56px; }
+.dial-index .ring circle{ fill:none; stroke:var(--hairline-strong); stroke-width:1; }
+.dial-index .ring .needle{ stroke:var(--brass); stroke-width:1.4; transform-origin:50% 50%; }
+.dial-index .count{ font-family:var(--mono); font-size:.62rem; letter-spacing:.1em; color:var(--smoke); text-align:center; }
+.dial-index .count b{ color:var(--brass-bright); font-weight:500; }
+@media (max-width:900px){ .dial-index{ display:none; } }
+
+/* ---------------------------------------------------------
+   PANELS (snap sections)
+--------------------------------------------------------- */
+.panels{ position:relative; height:100vh; overflow:hidden; }
+html.deck-mode, body.deck-mode{ overflow:hidden; height:100vh; }
+.panel{
+  height:100vh; width:100%; position:relative;
+  display:flex; align-items:center;
+  padding:7rem clamp(1.5rem,6vw,6rem) 3rem;
+  border-bottom:1px solid var(--hairline);
+}
+.panel.align-top{ align-items:flex-start; padding-top:8.5rem; }
+.panel-inner{ position:relative; z-index:5; width:100%; }
+.panel-tag{
+  font-family:var(--mono); font-size:.72rem; letter-spacing:.22em; color:var(--brass);
+  text-transform:uppercase; margin-bottom:1.4rem; display:flex; align-items:center; gap:.8rem;
+}
+.panel-tag::before{ content:''; width:26px; height:1px; background:var(--brass); }
+
+h1,h2,h3{ font-family:var(--display); font-weight:400; line-height:1.05; letter-spacing:-.01em; }
+
+.eyebrow{ font-family:var(--mono); font-size:.7rem; letter-spacing:.2em; color:var(--smoke); text-transform:uppercase; }
+
+.btn{
+  display:inline-flex; align-items:center; gap:.7rem;
+  font-family:var(--mono); font-size:.72rem; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--bone); border:1px solid var(--hairline-strong); padding:1rem 1.6rem;
+  transition:all .4s var(--ease);
+}
+.btn:hover{ background:var(--brass); border-color:var(--brass); color:var(--void); }
+.btn.filled{ background:var(--brass); color:var(--void); border-color:var(--brass); }
+.btn.filled:hover{ background:var(--brass-bright); border-color:var(--brass-bright); }
+
+/* scroll cue */
+.scroll-cue{
+  position:absolute; left:clamp(1.5rem,6vw,6rem); bottom:2.4rem; z-index:5;
+  display:flex; align-items:center; gap:.8rem;
+  font-family:var(--mono); font-size:.65rem; letter-spacing:.18em; color:var(--smoke);
+  text-transform:uppercase;
+}
+.scroll-cue .line{ width:1px; height:34px; background:var(--hairline-strong); position:relative; overflow:hidden; }
+.scroll-cue .line::after{
+  content:''; position:absolute; top:-100%; left:0; width:100%; height:100%; background:var(--brass);
+  animation:cueDrop 2.2s var(--ease) infinite;
+}
+@keyframes cueDrop{ to{ top:100%; } }
+
+/* deposit-box grid backdrop */
+.deposit-grid{
+  position:absolute; inset:0; z-index:0; opacity:.5;
+  background-image:
+    linear-gradient(var(--hairline) 1px, transparent 1px),
+    linear-gradient(90deg, var(--hairline) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse at center, black 0%, transparent 75%);
+  mask-image: radial-gradient(ellipse at center, black 0%, transparent 75%);
+}
+
+/* ---------------------------------------------------------
+   Utility layout
+--------------------------------------------------------- */
+.container{ max-width:1180px; margin:0 auto; padding:0 clamp(1.5rem,6vw,4rem); }
+.grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(2rem,6vw,6rem); align-items:center; }
+@media (max-width:860px){ .grid-2{ grid-template-columns:1fr; } }
+
+.section{ padding:clamp(5rem,10vw,9rem) 0; position:relative; border-bottom:1px solid var(--hairline); }
+.section p.lead{ font-size:clamp(1.1rem,2vw,1.35rem); color:var(--bone); line-height:1.65; font-weight:300; max-width:46ch; }
+.section p{ color:var(--smoke); line-height:1.8; font-size:1rem; max-width:56ch; }
+
+.hairline{ border:none; border-top:1px solid var(--hairline); }
+
+/* footer used on flow pages */
+.site-footer{
+  padding:4.5rem clamp(1.5rem,6vw,4rem) 3rem; border-top:1px solid var(--hairline);
+  display:grid; grid-template-columns:1.2fr 1fr 1fr; gap:2.5rem;
+}
+@media (max-width:760px){ .site-footer{ grid-template-columns:1fr; gap:2.2rem; } }
+.site-footer h4{ font-family:var(--mono); font-size:.68rem; letter-spacing:.18em; color:var(--brass); text-transform:uppercase; margin-bottom:1.1rem; }
+.site-footer p, .site-footer a{ color:var(--smoke); font-size:.92rem; line-height:1.9; }
+.site-footer a:hover{ color:var(--brass-bright); }
+.site-footer .wordmark{ font-family:var(--display); font-size:1.6rem; letter-spacing:.1em; color:var(--bone); margin-bottom:1rem; }
+.foot-bottom{
+  max-width:1180px; margin:3rem auto 0; padding:1.6rem clamp(1.5rem,6vw,4rem) 0; border-top:1px solid var(--hairline);
+  display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem;
+  font-family:var(--mono); font-size:.65rem; letter-spacing:.1em; color:var(--smoke-dim); text-transform:uppercase;
+}
+
+/* reveal-on-scroll helper for non-panel pages */
+.reveal{ opacity:0; transform:translateY(28px); }
+
+/* ---------------------------------------------------------
+   Real photography components
+--------------------------------------------------------- */
+.photo{
+  position:relative; aspect-ratio:4/5; overflow:hidden;
+  border:1px solid var(--hairline-strong); background:var(--charcoal);
+}
+.photo.compact{ max-height:52vh; }
+.photo img{ width:100%; height:100%; object-fit:cover; display:block; }
+.photo::after{
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(7,27,24,0) 45%, rgba(7,27,24,.9) 100%);
+}
+.photo .photo-label{
+  position:absolute; left:1.4rem; bottom:1.2rem; z-index:2;
+  font-family:var(--mono); font-size:.65rem; letter-spacing:.14em; color:var(--brass-bright);
+  text-transform:uppercase;
+}
+
+/* full-bleed background photo behind a panel/header, with readability overlay */
+.bleed{ position:absolute; inset:0; z-index:0; }
+.bleed img{ width:100%; height:100%; object-fit:cover; display:block; }
+.bleed::after{
+  content:''; position:absolute; inset:0;
+  background:
+    linear-gradient(180deg, rgba(7,27,24,.35) 0%, rgba(7,27,24,.55) 55%, var(--void) 100%),
+    linear-gradient(90deg, rgba(7,27,24,.55), rgba(7,27,24,.15) 45%, rgba(7,27,24,.55));
+}
+.bleed.dark::after{
+  background:
+    linear-gradient(180deg, rgba(7,27,24,.55) 0%, rgba(7,27,24,.75) 60%, var(--void) 100%);
+}
+
+/* image-less "plate" panels used instead of scraped photography */
+.plate{
+  position:relative; aspect-ratio:4/5; border:1px solid var(--hairline-strong);
+  background:
+    radial-gradient(circle at 30% 20%, rgba(201,162,75,.14), transparent 55%),
+    linear-gradient(155deg, var(--charcoal-2), var(--void) 70%);
+  display:flex; align-items:flex-end; padding:1.6rem;
+  overflow:hidden;
+}
+.plate::before{
+  content:''; position:absolute; inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:.06; mix-blend-mode:overlay;
+}
+.plate .plate-label{
+  font-family:var(--mono); font-size:.65rem; letter-spacing:.14em; color:var(--brass); text-transform:uppercase;
+  position:relative; z-index:2;
+}
+.plate svg{ position:absolute; opacity:.9; }
+
+/* wordmark big */
+.mega{
+  font-family:var(--display); font-weight:400; letter-spacing:-.01em;
+  font-size:clamp(2.6rem,7vw,5.6rem); line-height:1.02;
+}
+.mega em{ font-style:italic; color:var(--brass); }
+</style>
+<style>
+  .about-hero{ min-height:70vh; display:flex; align-items:flex-end; padding:9rem clamp(1.5rem,6vw,4rem) 4rem; position:relative; border-bottom:1px solid var(--hairline); }
+  .timeline{ position:relative; padding-left:2.4rem; border-left:1px solid var(--hairline-strong); }
+  .timeline .t-item{ position:relative; padding-bottom:3rem; }
+  .timeline .t-item:last-child{ padding-bottom:0; }
+  .timeline .t-item::before{ content:''; position:absolute; left:-2.51rem; top:.35rem; width:9px; height:9px; border-radius:50%; background:var(--brass); box-shadow:0 0 0 3px var(--void), 0 0 0 4px var(--hairline-strong); }
+  .timeline .t-date{ font-family:var(--mono); font-size:.7rem; letter-spacing:.14em; color:var(--brass); text-transform:uppercase; margin-bottom:.5rem; }
+  .founder-list{ display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:1rem; margin-top:2rem; }
+  .founder-list li{ font-family:var(--mono); font-size:.72rem; letter-spacing:.08em; color:var(--smoke); border:1px solid var(--hairline); padding:.9rem 1rem; }
+  .founder-list li b{ display:block; font-family:var(--display); font-size:1.05rem; color:var(--bone); font-weight:400; margin-bottom:.3rem; letter-spacing:0; }
+</style>
+</head>
+<body class="about">
+
+<div class="grain"></div>
+<div class="vignette"></div>
+
+<nav class="nav">
+  <a href="index.html" class="brand"><img src="img/logo.jpg" alt="Vault" class="brand-logo">VAULT</a>
+  <button class="nav-burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="index.html" data-page="index.html">Home</a></li>
+    <li><a href="about.html" data-page="about.html">About</a></li>
+    <li><a href="menu.html" data-page="menu.html">Menu</a></li>
+    <li><a href="visit.html" data-page="visit.html">Visit</a></li>
+    <li><a href="visit.html#reserve" class="reserve">Reserve</a></li>
+  </ul>
+</nav>
+
+<header class="about-hero">
+  <div class="bleed dark"><img src="img/interior-dining-room.jpg" alt="VAULT dining room"></div>
+  <div style="position:relative; z-index:2;">
+    <p class="eyebrow reveal" style="margin-bottom:1.2rem;">Our Story</p>
+    <h1 class="mega reveal" style="font-size:clamp(2.4rem,6vw,4.6rem); max-width:14ch;">Five appetites,<br>one <em>door</em>.</h1>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container grid-2">
+    <div>
+      <p class="panel-tag reveal">The Idea</p>
+      <h2 class="reveal" style="font-size:clamp(1.8rem,3.2vw,2.6rem); margin-bottom:1.4rem;">Built by five, for the finer things.</h2>
+      <p class="lead reveal">VAULT was founded by five partners — including creative director Mehruz Munir — who share a deep appreciation for the finer things in life. Being food enthusiasts first, they built a room where those passions could finally live together.</p>
+      <p class="reveal" style="margin-top:1.2rem;">What emerged is a space where food, sound, and ambiance co-exist rather than compete: sleek interiors drawn from international gastro-lounges, with an undeniable Dhakai attitude running underneath.</p>
+    </div>
+    <ul class="founder-list reveal">
+      <li><b>Concept</b>Modern Asian, gastro-lounge format</li>
+      <li><b>Location</b>Basement, Autograph Tower, Banani</li>
+      <li><b>Founders</b>Five partners, incl. Mehruz Munir</li>
+      <li><b>Kitchen</b>Chef Nan Thaisuchat, Bangkok</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid-2">
+    <div class="photo reveal" style="order:2;">
+      <img src="img/dish-black-fungus.jpg" alt="Black fungus salad, plated at VAULT">
+      <span class="photo-label">The Kitchen — Chef Nan Thaisuchat</span>
+    </div>
+    <div style="order:1;">
+      <p class="panel-tag reveal">The Kitchen</p>
+      <h2 class="reveal" style="font-size:clamp(1.8rem,3.2vw,2.6rem); margin-bottom:1.4rem;">A Michelin Guide name, brought home.</h2>
+      <p class="lead reveal">At the heart of VAULT is Chef Nan Thaisuchat, a name recognised by the Michelin Guide and brought in from Thailand to curate a contemporary Asian menu — experimental yet respectful of tradition, bold without losing balance.</p>
+      <p class="reveal" style="margin-top:1.2rem;">The design draws from the sleek interiors of international gastro-lounges, but with a regional heartbeat: nods to Asian minimalism, and an undeniable Dhakai attitude in the mix.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <p class="panel-tag reveal">Multi-Sensory</p>
+    <h2 class="reveal" style="font-size:clamp(1.8rem,3.2vw,2.6rem); margin-bottom:1.4rem; max-width:18ch;">More than a dining experience.</h2>
+    <p class="lead reveal">VAULT is layered with live music — resident DJs, percussionists, singers, and flautists — who turn dinner into performance. Thoughtfully designed soundscapes and lighting complete the effect, built to help you forget the outside world, even if just for a short while.</p>
+    <div class="photo reveal" style="aspect-ratio:16/8; margin-top:2.4rem;">
+      <img src="img/interior-dj-ginkgo.jpg" alt="DJ booth beneath VAULT's gilded ginkgo mural">
+      <span class="photo-label">Resident DJ, on the decks</span>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <p class="panel-tag reveal">How We Got Here</p>
+    <h2 class="reveal" style="font-size:clamp(1.8rem,3.2vw,2.6rem); margin-bottom:2.6rem;">A quiet opening, on purpose.</h2>
+    <div class="timeline reveal">
+      <div class="t-item">
+        <p class="t-date">Soft Launch</p>
+        <p>VAULT opened quietly, with limited marketing, during a politically tense moment for the country — one of the bigger challenges in setting up the room while still bringing in furniture and finishing the interior piece by piece.</p>
+      </div>
+      <div class="t-item">
+        <p class="t-date">Grand Opening</p>
+        <p>A fuller, louder introduction to Dhaka followed — the room complete, the kitchen in rhythm, the soundscape dialled in.</p>
+      </div>
+      <div class="t-item">
+        <p class="t-date">Today</p>
+        <p>Open daily from 12 pm to 12 am, in the basement of Autograph Tower, Banani — still adding detail, still holding secrets.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div>
+    <div style="display:flex; align-items:center; gap:.7rem; margin-bottom:1rem;"><img src="img/logo.jpg" alt="Vault" class="brand-logo"><p class="wordmark" style="margin:0;">VAULT</p></div>
+    <p>Modern Asian restaurant &amp; gastro lounge, in the basement of Autograph Tower, Banani, Dhaka.</p>
+  </div>
+  <div>
+    <h4>Visit</h4>
+    <p>67–68 Kemal Ataturk Avenue<br>Banani, Dhaka</p>
+    <p>Open Daily · 12 PM – 12 AM</p>
+  </div>
+  <div>
+    <h4>Contact</h4>
+    <p><a href="tel:+8801897646488">+880 1897-646488</a></p>
+    <p><a href="mailto:vaultdhaka@gmail.com">vaultdhaka@gmail.com</a></p>
+    <p><a href="https://instagram.com/vaultdhaka" target="_blank" rel="noopener">@vaultdhaka</a></p>
+  </div>
+</footer>
+<div class="foot-bottom">
+  <span>© VAULT Dhaka</span>
+  <span>Banani, Dhaka, Bangladesh</span>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>// ============================================================
+// VAULT — shared behaviour
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+
+  /* ---- mobile nav ---- */
+  const burger = document.querySelector('.nav-burger');
+  const links  = document.querySelector('.nav-links');
+  if (burger && links){
+    burger.addEventListener('click', () => {
+      burger.classList.toggle('open');
+      links.classList.toggle('open');
+    });
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      burger.classList.remove('open'); links.classList.remove('open');
+    }));
+  }
+
+  /* ---- active nav link ---- */
+  const here = location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.nav-links a[data-page]').forEach(a => {
+    if (a.dataset.page === here) a.classList.add('active');
+  });
+
+  if (!window.gsap) return;
+  if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+  if (window.Observer) gsap.registerPlugin(Observer);
+
+  const sections = gsap.utils.toArray('.panel');
+
+  /* ============================================================
+     DECK MODE — true GSAP snap-scroll (Home / Menu)
+     Every wheel / touch / key event advances exactly one panel;
+     GSAP animates the outgoing panel off and the incoming panel
+     on. Nothing here relies on native document scrolling.
+  ============================================================ */
+  if (sections.length && window.Observer){
+    document.documentElement.classList.add('deck-mode');
+    document.body.classList.add('deck-mode');
+
+    gsap.set(sections, {
+      position:'fixed', top:0, left:0, width:'100%', height:'100vh',
+      autoAlpha:0, yPercent:0, zIndex:0
+    });
+    gsap.set(sections[0], { autoAlpha:1, zIndex:1 });
+
+    let current = 0;
+    let animating = false;
+
+    const needle  = document.querySelector('.dial-index .needle');
+    const countEl = document.querySelector('.dial-index .count b');
+    const totalEl = document.querySelector('.dial-index .count .total');
+    if (totalEl) totalEl.textContent = String(sections.length).padStart(2,'0');
+
+    function updateDial(i){
+      if (needle)  gsap.to(needle, { rotate:(360/sections.length)*i, duration:.8, ease:'power3.out' });
+      if (countEl) countEl.textContent = String(i+1).padStart(2,'0');
+    }
+
+    function revealPanel(panel){
+      const items = panel.querySelectorAll('.reveal-in');
+      if (!items.length) return;
+      gsap.fromTo(items, { opacity:0, y:26 },
+        { opacity:1, y:0, duration:.9, stagger:.08, ease:'power3.out', delay:.35 });
+    }
+
+    function goTo(index, dir){
+      index = gsap.utils.wrap(0, sections.length, index);
+      if (index === current || animating) return;
+      animating = true;
+
+      const from = sections[current];
+      const to   = sections[index];
+
+      gsap.set(to,   { zIndex:1, autoAlpha:1, yPercent:100*dir });
+      gsap.set(from, { zIndex:0 });
+
+      const tl = gsap.timeline({
+        defaults:{ duration:1, ease:'power2.inOut' },
+        onComplete:() => { animating = false; gsap.set(from, { autoAlpha:0 }); }
+      });
+      tl.to(from, { yPercent:-100*dir, autoAlpha:0 }, 0)
+        .to(to,   { yPercent:0 }, 0);
+
+      current = index;
+      updateDial(current);
+      revealPanel(to);
+    }
+
+    revealPanel(sections[0]);
+    updateDial(0);
+
+    Observer.create({
+      target: window,
+      type:'wheel,touch,pointer',
+      wheelSpeed:-1,
+      tolerance:10,
+      preventDefault:true,
+      onDown:() => goTo(current - 1, -1),
+      onUp:()   => goTo(current + 1, 1),
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'PageDown'){ e.preventDefault(); goTo(current + 1, 1); }
+      if (e.key === 'ArrowUp'   || e.key === 'PageUp')  { e.preventDefault(); goTo(current - 1, -1); }
+    });
+  }
+
+  /* ============================================================
+     Normal-scroll pages (About / Visit)
+  ============================================================ */
+  if (window.ScrollTrigger){
+    gsap.utils.toArray('.reveal').forEach(el => {
+      gsap.to(el, {
+        opacity:1, y:0, duration:1, ease:'power3.out',
+        scrollTrigger:{ trigger:el, start:'top 85%' }
+      });
+    });
+  }
+
+  /* ---- hero load-in ---- */
+  const heroItems = document.querySelectorAll('[data-hero-in]');
+  if (heroItems.length){
+    gsap.set(heroItems, { opacity:0, y:22 });
+    gsap.to(heroItems, { opacity:1, y:0, duration:1.1, stagger:.12, ease:'power3.out', delay:.15 });
+  }
+
+  /* ---- idle decorative rotation ---- */
+  gsap.utils.toArray('.idle-spin').forEach(el => {
+    gsap.to(el, { rotate:360, duration:60, repeat:-1, ease:'none', transformOrigin:'50% 50%' });
+  });
+});
+</script>
+</body>
+</html>
