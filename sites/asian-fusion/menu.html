@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menu — AVANO Asian Fusion Restaurant</title>
+<meta name="description" content="Explore AVANO's full menu — dumplings, sushi, ramen, mains, seafood, desserts and drinks — Dhaka's Asian fusion rooftop restaurant.">
+<link rel="icon" href="images/logo.jpg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="grain"></div>
+
+<header class="site-nav">
+  <a href="index.html" class="nav-brand">
+    <img src="images/logo.jpg" alt="AVANO emblem">
+    <span>AVANO</span>
+  </a>
+  <nav class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="menu.html" class="active">Menu</a>
+    <a href="contact.html">Contact</a>
+    <a href="contact.html" class="nav-cta">Reserve</a>
+  </nav>
+  <button class="nav-toggle" aria-label="Menu">☰</button>
+</header>
+
+<nav class="menu-nav-list" id="menuNav">
+  <button class="active">Feast</button>
+  <button>Dumplings</button>
+  <button>Sushi</button>
+  <button>Soup &amp; Salad</button>
+  <button>Ramen &amp; Bowls</button>
+  <button>Chicken &amp; Beef</button>
+  <button>Seafood &amp; Rice</button>
+  <button>Vegetables</button>
+  <button>Drinks</button>
+</nav>
+
+<main class="snap-wrap" id="snapWrap">
+
+  <!-- 1 — Intro -->
+  <section class="panel menu-intro-panel">
+    <span class="eyebrow reveal">The AVANO Menu</span>
+    <h1 class="hero-title reveal" style="font-size:clamp(40px,7vw,86px);">The Feast</h1>
+    <p class="panel-quote reveal" style="margin:18px auto 0;text-align:center;">Nine courses through Asia — scroll to move from dumplings to dessert.</p>
+    <img class="reveal" src="images/appetizer-spread.jpg" alt="AVANO signature appetizer spread — tempura, dynamite prawn, red dumplings, calamari">
+    <div class="scroll-cue"><span>Scroll</span><span class="line"></span></div>
+  </section>
+
+  <!-- 2 — Appetizer & Dumplings -->
+  <section class="panel menu-panel">
+    <div class="menu-tag"><span class="num reveal">01 — 21</span><h2 class="reveal">Appetizer &amp; Dumplings</h2></div>
+    <div class="frame reveal"><img src="images/menu-appetizer-dumplings.jpg" alt="Appetizer and Wonton &amp; Dumplings menu page with prices"></div>
+  </section>
+
+  <!-- 3 — Sushi -->
+  <section class="panel menu-panel">
+    <div class="menu-tag"><span class="num reveal">22 — 37</span><h2 class="reveal">Sushi</h2></div>
+    <div class="frame reveal"><img src="images/menu-sushi.jpg" alt="Sushi menu page — All Time Favorites, Aburi and Special Edition rolls with prices"></div>
+  </section>
+
+  <!-- 4 — Soup Salad Pasta -->
+  <section class="panel menu-panel">
+    <div class="menu-tag"><span class="num reveal">38 — 50</span><h2 class="reveal">Soup, Salad &amp; Noodles</h2></div>
+    <div class="frame reveal"><img src="images/menu-soup-salad-pasta.jpg" alt="Soup, Salad and Pasta &amp; Noodles menu page with prices"></div>
+  </section>
+
+  <!-- 5 — Ramen & Rice Bowl -->
+  <section class="panel menu-panel">
+    <div class="menu-tag"><span class="num reveal">51 — 65</span><h2 class="reveal">Ramen &amp; Rice Bowl</h2></div>
+    <div class="frame reveal"><img src="images/menu-ramen-ricebowl.jpg" alt="Ramen and Rice Bowl menu page with prices"></div>
+  </section>
+
+  <!-- 6 — Mains Chicken & Beef -->
+  <section class="panel menu-panel">
+    <div class="menu-tag"><span class="num reveal">66 — 81</span><h2 class="reveal">Mains — Chicken &amp; Beef</h2></div>
+    <div class="frame reveal"><img src="images/menu-mains-chicken-beef.jpg" alt="Mains chicken and beef menu page with prices"></div>
+  </section>
+
+  <!-- 7 — Mains Seafood & Rice -->
+  <section class="panel menu-panel">
+    <div class="menu-tag"><span class="num reveal">82 — 97</span><h2 class="reveal">Seafood, Whole Fish &amp; Rice</h2></div>
+    <div class="frame reveal"><img src="images/menu-mains-seafood-rice.jpg" alt="Mains seafood, whole fish and rice menu page with prices"></div>
+  </section>
+
+  <!-- 8 — Vegetables & Dessert -->
+  <section class="panel menu-panel">
+    <div class="menu-tag"><span class="num reveal">98 — 104</span><h2 class="reveal">Vegetables &amp; Dessert</h2></div>
+    <div class="frame reveal"><img src="images/menu-veg-dessert.jpg" alt="Vegetables and Dessert menu page with prices"></div>
+  </section>
+
+  <!-- 9 — Drinks -->
+  <section class="panel menu-panel">
+    <div class="menu-tag"><span class="num reveal">105 — 144</span><h2 class="reveal">Drinks</h2></div>
+    <div class="frame reveal"><img src="images/menu-drinks.jpg" alt="Drinks menu page — mocktails, juice, coffee and milkshakes with prices"></div>
+  </section>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+<script src="js/main.js"></script>
+<script>
+  window.addEventListener('load', () => {
+    AVANO_initLabeledSnap('#snapWrap', '#menuNav');
+  });
+</script>
+</body>
+</html>
