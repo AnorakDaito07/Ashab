@@ -19,7 +19,7 @@ window.SITE = {
   social: {
     linkedin: "",
     instagram: "https://www.instagram.com/as.h.a.b/",
-    github: "",
+    github: "https://github.com/AnorakDaito07",
     facebook: "https://www.facebook.com/ashabgg"
   }
 };
