@@ -83,7 +83,7 @@
     return calendlyLoading;
   }
   $$("[data-book]").forEach(function (a) {
-    if (!S.calendly) { a.setAttribute("href", "contact.html"); return; }
+    if (!S.calendly) { a.setAttribute("href", "/contact/"); return; }
     a.setAttribute("href", S.calendly);
     a.addEventListener("click", function (e) {
       e.preventDefault();
@@ -340,12 +340,14 @@
       document.body.appendChild(dlg);
       stage = $(".viewer-stage", dlg); frame = $("iframe", dlg);
       titleEl = $("[data-v-title]", dlg); subEl = $("[data-v-sub]", dlg);
+      frame.addEventListener("load", function () { stage.classList.remove("loading"); });
       $("[data-v-close]", dlg).addEventListener("click", close);
       $("[data-v-prev]", dlg).addEventListener("click", function () { show(idx - 1); });
       $("[data-v-next]", dlg).addEventListener("click", function () { show(idx + 1); });
       $$("[data-size]", dlg).forEach(function (b) {
         b.addEventListener("click", function () {
-          stage.className = "viewer-stage" + (b.dataset.size === "desktop" ? "" : " " + b.dataset.size);
+          var loading = stage.classList.contains("loading");
+          stage.className = "viewer-stage" + (b.dataset.size === "desktop" ? "" : " " + b.dataset.size) + (loading ? " loading" : "");
           $$("[data-size]", dlg).forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
         });
       });
@@ -361,6 +363,7 @@
       var s = SITES[idx];
       titleEl.textContent = s.title;
       subEl.textContent = s.tags.join("  ·  ") + "  —  scroll inside the window to explore";
+      stage.classList.add("loading");
       frame.src = pathOf(s);
       $("[data-v-ext]", dlg).setAttribute("href", pathOf(s));
       try { history.replaceState(null, "", "#" + s.slug); } catch (err) { /* ignore */ }
